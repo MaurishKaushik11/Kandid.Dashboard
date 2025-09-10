@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional Business Application Design System - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    
+    /* Business Primary - Professional Blue */
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --primary-hover: 217.2 91.2% 54%;
+    --primary-light: 217.2 91.2% 94%;
+    
+    /* Business Success - Growth Green */
+    --success: 142.1 76.2% 36.3%;
+    --success-foreground: 355.7 100% 97.3%;
+    --success-light: 142.1 76.2% 94%;
+    
+    /* Business Warning - Alert Amber */
+    --warning: 45.4 93.4% 47.5%;
+    --warning-foreground: 222.2 84% 4.9%;
+    --warning-light: 45.4 93.4% 94%;
+    
+    /* Business Destructive - Error Red */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --destructive-light: 0 84.2% 94%;
+    
+    /* Neutral Palette */
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --card-header: 210 40% 98%;
+    
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 217.2 91.2% 59.8%;
+    
+    /* Professional Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217.2 91.2% 59.8%), hsl(217.2 91.2% 54%));
+    --gradient-success: linear-gradient(135deg, hsl(142.1 76.2% 36.3%), hsl(142.1 76.2% 31%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 40% 98%));
+    
+    /* Shadows for Business UI */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -4px hsl(0 0% 0% / 0.1);
+    --shadow-business: 0 20px 25px -5px hsl(217.2 91.2% 59.8% / 0.1), 0 8px 10px -6px hsl(217.2 91.2% 59.8% / 0.1);
+    
+    --radius: 0.75rem;
+    
+    /* Sidebar Design */
+    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217.2 91.2% 59.8%;
+    --sidebar-primary-foreground: 222.2 84% 4.9%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    
+    /* LinkBird Status Colors - Exact Match */
+    --status-pending: 38 92% 50%;
+    --status-pending-approval: 262 83% 58%;
+    --status-contacted: 217 91% 60%;
+    --status-responded: 142 76% 36%;
+    --status-converted: 142 76% 36%;
+    --status-draft: 215 20% 65%;
+    --status-active: 142 76% 36%;
+    --status-paused: 45 93% 48%;
+    --status-completed: 217 91% 60%;
+    --status-sent: 38 92% 50%;
+    --status-followup: 217 91% 60%;
+    --status-do-not-contact: 215 20% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-medium;
+  }
+  
+  /* Business UI Utilities */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-success {
+    background: var(--gradient-success);
+  }
+  
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+  
+  .shadow-business {
+    box-shadow: var(--shadow-business);
+  }
+  
+  /* LinkBird Status Badge Styles */
+  .status-pending {
+    background: hsl(38 92% 95%);
+    color: hsl(38 92% 40%);
+    border: 1px solid hsl(38 92% 85%);
+  }
+  
+  .status-pending-approval {
+    background: hsl(262 83% 95%);
+    color: hsl(262 83% 50%);
+    border: 1px solid hsl(262 83% 85%);
+  }
+  
+  .status-contacted, .status-sent, .status-followup {
+    background: hsl(217 91% 95%);
+    color: hsl(217 91% 50%);
+    border: 1px solid hsl(217 91% 85%);
+  }
+  
+  .status-responded, .status-converted, .status-active {
+    background: hsl(142 76% 95%);
+    color: hsl(142 76% 30%);
+    border: 1px solid hsl(142 76% 85%);
+  }
+  
+  .status-do-not-contact, .status-draft {
+    background: hsl(215 20% 95%);
+    color: hsl(215 20% 50%);
+    border: 1px solid hsl(215 20% 85%);
+  }
+  
+  /* Activity Indicators */
+  .activity-indicator {
+    width: 4px;
+    height: 40px;
+    border-radius: 2px;
+  }
+  
+  .activity-low {
+    background: hsl(215 20% 75%);
+  }
+  
+  .activity-medium {
+    background: hsl(38 92% 60%);
+  }
+  
+  .activity-high {
+    background: hsl(142 76% 46%);
+  }
+  
+  /* Profile Picture Styles */
+  .profile-picture {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid hsl(214.3 31.8% 91.4%);
+  }
+  
+  .profile-initials {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    border: 2px solid hsl(214.3 31.8% 91.4%);
+  }
+}
